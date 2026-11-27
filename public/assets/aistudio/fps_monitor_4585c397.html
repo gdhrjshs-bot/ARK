@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box} body{margin:0;padding:16px;background:#121a2b;color:#fff;font-family:Arial,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center}.label{font-size:11px;letter-spacing:1.5px;color:#9aa8c2}
+#fps{font-size:38px;font-weight:800;color:#35d9ff;margin-top:8px}#timing{font-size:12px;color:#9aa8c2;margin-top:4px}
+button{border:0;border-radius:12px;padding:11px 16px;background:#35d9ff;color:#08101b;font-weight:700;margin-top:12px}
+.track{height:70px;border-radius:12px;background:#0a1020;margin-top:14px;overflow:hidden;position:relative}
+#dot{position:absolute;top:19px;left:0;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#35d9ff,#9a68ff);box-shadow:0 0 18px #35d9ff}
+.note{font-size:11px;color:#9aa8c2;line-height:1.45;margin-top:10px}
+</style></head>
+<body>
+<div class="top"><div><div class="label">LIVE CALLBACK RATE</div><div id="fps">-- Hz</div><div id="timing">Average frame time: -- ms</div></div><div class="label">RAF TEST</div></div>
+<div class="track"><div id="dot"></div></div>
+<button id="toggle">Start smoothness test</button>
+<div class="note">This measures the rate at which the browser receives animation frames. It is an estimate of rendered FPS, not a guaranteed hardware refresh-rate reading.</div>
+<script>
+(() => {
+  const fpsNode = document.getElementById('fps');
+  const timingNode = document.getElementById('timing');
+  const dot = document.getElementById('dot');
+  const button = document.getElementById('toggle');
+  let running = false, rafId = 0, last = 0, samples = [], lastReport = 0, position = 0, direction = 1;
+  function frame(timestamp) {
+    if (!running) return;
+    if (last) {
+      const delta = timestamp - last;
+      if (delta > 0 && delta < 100) samples.push(delta);
+      if (samples.length > 120) samples.shift();
+      position += direction * Math.max(1, delta * 0.22);
+      const max = Math.max(0, document.querySelector('.track').clientWidth - 32);
+      if (position >= max || position <= 0) direction *= -1;
+      dot.style.transform = `translateX(${Math.max(0, Math.min(max, position))}px)`;
+      if (timestamp - lastReport >= 500 && samples.length) {
+        const average = samples.reduce((a,b) => a+b, 0) / samples.length;
+        fpsNode.textContent = `${(1000 / average).toFixed(1)} Hz`;
+        timingNode.textContent = `Average frame time: ${average.toFixed(2)} ms`;
+        lastReport = timestamp;
+      }
+    }
+    last = timestamp;
+    rafId = requestAnimationFrame(frame);
+  }
+  button.addEventListener('click', () => {
+    running = !running;
+    button.textContent = running ? 'Stop smoothness test' : 'Start smoothness test';
+    if (running) { last = 0; lastReport = 0; samples = []; rafId = requestAnimationFrame(frame); }
+    else { cancelAnimationFrame(rafId); fpsNode.textContent = '-- Hz'; timingNode.textContent = 'Average frame time: -- ms'; }
+  });
+})();
+</script></body></html>

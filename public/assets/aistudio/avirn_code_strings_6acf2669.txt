@@ -1,0 +1,80 @@
+.ghostlock_root.sh
+E/dev/df exists but no su appeared: the hook already fired this boot.
+/sys/devices/system/cpu/cpu
+/sys/devices/system/cpu/online
+/system/bin/chmod
+/system/bin/sh
+/system/bin/su
+/system/xbin/su
+AA newer version of Avirn is required. Update the app to continue.
+KA required Avirn file is missing. Reinstall the official app and try again.
+1Applying high frame rate and graphics settings...
+Avirn Compatibility Support
+Avirn 
+%Could not connect to Shizuku service.
+7Could not reach active session. Tap Retry to reconnect.
+HCould not reach the active verification session. Tap Retry to reconnect.
+GCould not verify license status. Connect to the internet and tap Retry.
+FDevice and game data verified. Enter your activation code to continue.
+IDevice and license verified. Apply high frame rate and graphics settings.
+Device verified. Open 
+BERROR - hooked earlier this boot with no su - reboot and run once
+Hello Avirn Support,
+High Graphics Unlocked
+High frame rate and graphics settings are enabled for Free Fire MAX.
+aHigh frame rate and graphics settings are enabled for Free Fire MAX. You can now launch the game.
+High frame rate and graphics settings are enabled for Free Fire.
+]High frame rate and graphics settings are enabled for Free Fire. You can now launch the game.
+rHigh frame rate and graphics settings are now enabled for Free Fire and Free Fire MAX. You can launch either game.
+8High frame rate and graphics settings have been applied.
+UHigh frame rate and graphics settings have been applied. You can now launch the game.
+Landroid/system/Os;
+Landroid/system/StructUtsname;
+%Lcom/fps/unlocker/ExploitUserService;
+-Lcom/fps/unlocker/IGhostlockCallback$Default;
+0Lcom/fps/unlocker/IGhostlockCallback$Stub$Proxy;
+*Lcom/fps/unlocker/IGhostlockCallback$Stub;
+%Lcom/fps/unlocker/IGhostlockCallback;
+0Lcom/fps/unlocker/IGhostlockUserService$Default;
+3Lcom/fps/unlocker/IGhostlockUserService$Stub$Proxy;
+-Lcom/fps/unlocker/IGhostlockUserService$Stub;
+(Lcom/fps/unlocker/IGhostlockUserService;
+Lcom/fps/unlocker/MainActivity;
+Lcom/fps/unlocker/a;
+Lcom/fps/unlocker/b;
+Ldf/root/ExploitRunner;
+Ldf/root/IReporter;
+"Please enter your activation code.
+<Start Shizuku with Wireless Debugging, then return to Avirn.
+TRANSACTION_runExploitAsync
+&This activation code has been revoked.
+9This activation code is already linked to another device.
+>This activation code is invalid. Check the code and try again.
+IThis copy of Avirn could not be verified. Reinstall the official release.
+RThis device has already been verified as supported. Run a check before continuing.
+<This device or firmware is not currently supported by Avirn.
+DUnable to reach Avirn services. Check your connection and try again.
+Unlock High Graphics
+[Verify device and game compatibility before enabling high frame rate and graphics settings.
+Verifying license status...
+(already rooted this boot, nothing to do
+boot_verified
+boot_verified_count
+boot_verified_direct
+boot_verified_engine
+boot_verified_epoch
+boot_verified_uptime_ms
+#com.fps.unlocker.IGhostlockCallback
+&com.fps.unlocker.IGhostlockUserService
+dfroot
+ever_verified_fp
+ever_verified_hz
+ever_verified_kernel
+ever_verified_method
+ever_verified_v
+getExploitRanInThisBoot
+libdfroot.so
+markExploitRanThisBoot
+rm -f /data/local/tmp/avirn_gl/patcher /data/local/tmp/avirn_gl/.ghostlock_root.sh /data/local/tmp/avirn_gl/probe_status.txt /data/local/tmp/avirn_gl/patch_result.log /data/local/tmp/avirn_gl/patcher_diag.log /data/local/tmp/avirn_gl/cmd.in /data/local/tmp/avirn_gl/cmd.out && cp 
+runExploitAsync
+runExploitAsync$lambda$11

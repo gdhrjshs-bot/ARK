@@ -1,0 +1,6 @@
+{
+  "name": "120hz",
+  "description": "Real-time display refresh rate monitor powered by a JavaScript requestAnimationFrame component and Android display diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
